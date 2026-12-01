@@ -1,0 +1,202 @@
+{
+  "actor": "projection-desk",
+  "roles": [
+    "projection"
+  ],
+  "clock": 12000,
+  "effective": 9600,
+  "request": {
+    "text": "水岸 短片",
+    "context": {
+      "block_minutes": 65,
+      "turnover_minutes": 5,
+      "classifications": [
+        "all"
+      ],
+      "device": "dcp"
+    },
+    "limit": 4
+  },
+  "initial": {
+    "records": [
+      {
+        "id": "reel-06",
+        "label": "River shorts river chronicles",
+        "group": "documentary",
+        "text": "River shorts river chronicles",
+        "tags": [
+          "river shorts",
+          "neighbour stories"
+        ],
+        "roles": [],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "runtime_minutes": 24,
+          "classification": "all",
+          "license_ref": "OUT-98",
+          "reel": "DCP-GR6",
+          "devices": [
+            "dcp"
+          ]
+        }
+      },
+      {
+        "id": "reel-09",
+        "label": "River shorts paper boats",
+        "group": "animation",
+        "text": "River shorts paper boats",
+        "tags": [
+          "river shorts",
+          "children"
+        ],
+        "roles": [],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "runtime_minutes": 18,
+          "classification": "all",
+          "license_ref": "OUT-90",
+          "reel": "DCP-PB9",
+          "devices": [
+            "dcp"
+          ]
+        }
+      },
+      {
+        "id": "reel-13",
+        "label": "A single river short interview",
+        "group": "documentary",
+        "text": "A single river short interview",
+        "tags": [
+          "river"
+        ],
+        "roles": [],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "runtime_minutes": 46,
+          "classification": "12+",
+          "license_ref": "OUT-11",
+          "reel": "DCP-A13",
+          "devices": [
+            "dcp"
+          ]
+        }
+      },
+      {
+        "id": "reel-25",
+        "label": "River shorts archival sequence",
+        "group": "archives",
+        "text": "River shorts archival sequence",
+        "tags": [
+          "river shorts"
+        ],
+        "roles": [],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "runtime_minutes": 38,
+          "classification": "all",
+          "license_ref": "OUT-32",
+          "reel": "FILM-V25",
+          "devices": [
+            "16mm"
+          ]
+        }
+      },
+      {
+        "id": "scheduled-replacement",
+        "label": "River shorts river chronicles",
+        "group": "documentary",
+        "text": "River shorts river chronicles",
+        "tags": [
+          "river shorts",
+          "neighbour stories"
+        ],
+        "roles": [],
+        "begin": 12060,
+        "until": 21600,
+        "updated": 12060,
+        "meta": {
+          "runtime_minutes": 24,
+          "classification": "all",
+          "license_ref": "OUT-98",
+          "reel": "DCP-GR6",
+          "devices": [
+            "dcp"
+          ]
+        }
+      },
+      {
+        "id": "invalid-record",
+        "label": "",
+        "group": "documentary",
+        "text": "River shorts river chronicles",
+        "tags": [
+          "river shorts",
+          "neighbour stories"
+        ],
+        "roles": [],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "runtime_minutes": 24,
+          "classification": "all",
+          "license_ref": "OUT-98",
+          "reel": "DCP-GR6",
+          "devices": [
+            "dcp"
+          ]
+        }
+      }
+    ],
+    "rules": [
+      {
+        "from": "水岸 短片",
+        "to": "river shorts",
+        "begin": 10000,
+        "until": 15000,
+        "priority": 5
+      }
+    ],
+    "signals": [],
+    "campaigns": [],
+    "exposures": [],
+    "config": {
+      "ranking": {
+        "group_cap": 1
+      }
+    }
+  },
+  "incident": {
+    "effective": 11000,
+    "expected_cursor": 1,
+    "patch": {
+      "holds": [
+        {
+          "id": "*",
+          "begin": 11000,
+          "until": 12400,
+          "reason": "control desk hold"
+        },
+        {
+          "id": "reel-06",
+          "begin": 11000,
+          "until": 11000,
+          "reason": "invalid same-point hold"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "normal": "schedule-mobile-screening",
+    "degraded": "manual-review",
+    "first": "reel-06"
+  }
+}
