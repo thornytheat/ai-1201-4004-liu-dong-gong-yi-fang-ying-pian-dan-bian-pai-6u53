@@ -1,11 +1,12 @@
 from dataclasses import dataclass
 from typing import NamedTuple
-from ..domain import InputError, integer, object_value, rows, terms, wording
+from ..domain import InputError, TermSlot, integer, object_value, rows, terms, wording
 
 
 class Expansion(NamedTuple):
     words: tuple[str, ...]
     screening_notes: tuple[str, ...]
+    slots: tuple[TermSlot, ...] = ()
 
     @classmethod
     def keep(cls, text, *errors):
@@ -15,6 +16,17 @@ class Expansion(NamedTuple):
         accepted = list(self.words)
         accepted.extend(additions)
         return self._replace(words=tuple(dict.fromkeys(accepted)))
+
+    @classmethod
+    def for_slots(cls, slots, *errors):
+        """Build the flattened search words from per-location slots, keeping the slot map.
+
+        A location carries the original spoken form and the standard translated form(s);
+        its words are flattened into ``words`` in source order but the bilingual variants
+        stay grouped in ``slots`` so a single hit at that location isn't scored twice.
+        """
+        words = tuple(dict.fromkeys(word for slot in slots for word in slot.alternatives()))
+        return cls(words, errors, slots)
 
 
 @dataclass(frozen=True, order=True)

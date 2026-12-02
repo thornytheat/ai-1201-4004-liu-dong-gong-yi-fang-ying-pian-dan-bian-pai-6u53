@@ -63,6 +63,22 @@ class Span:
     end: int
 
 
+@dataclass(frozen=True)
+class TermSlot:
+    """One spoken location in the request, with the alternate title forms it transcribes to.
+
+    ``forms`` holds one tuple of search terms per language/name variant (spoken original
+    plus standard translation). ``source`` is the index range in the original spoken
+    token sequence, so any hit can be traced back to the words the audience said.
+    """
+
+    forms: tuple[tuple[str, ...], ...]
+    source: tuple[int, ...] = ()
+
+    def alternatives(self):
+        return tuple(dict.fromkeys(word for form in self.forms for word in form))
+
+
 def tokens(original):
     # Cluster combining marks before normalizing so expanded/composed text retains
     # the source interval, including when a ligature expands to multiple letters.
@@ -116,6 +132,13 @@ class ScreeningBrief:
     screening_notes: tuple[str, ...] = ()
     session: str = ''
     turn: int = 0
+    term_slots: tuple[TermSlot, ...] = ()
+
+    def slots(self):
+        """Term slots for retrieval, each paired with the spoken source positions it came from."""
+        if self.term_slots:
+            return self.term_slots
+        return tuple(TermSlot(((word,),), (position,)) for position, word in enumerate(self.program_terms))
 
 
 def make_query(raw, actor, now, program_terms=None, screening_notes=(), context_transform=dict):
